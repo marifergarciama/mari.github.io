@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MariCode.py - Aprende Python con Carreras</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Game Canvas for Flame Engine-style animations -->
+    <canvas id="game-canvas"></canvas>
+    
+    <!-- Main Game Container -->
+    <div id="game-container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="game-logo">
+                <h1>MariCode.py</h1>
+                <p class="tagline">Aprende Python mientras compites en carreras</p>
+            </div>
+            <div class="welcome-content">
+                <p>¡Bienvenido a MariCode.py! Un viaje emocionante donde aprenderás Python mientras compites en carreras alucinantes.</p>
+                <p>Domina conceptos de programación, supera desafíos y conviértete en un verdadero piloto del código.</p>
+                <button id="start-btn" class="btn btn-primary">
+                    <i class="fas fa-flag-checkered"></i> ¡Comenzar Carrera!
+                </button>
+            </div>
+        </div>
+
+        <!-- Python Importance Screen -->
+        <div id="python-importance" class="screen">
+            <h2>¿Por qué aprender Python?</h2>
+            <div class="importance-cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Inteligencia Artificial</h3>
+                    <p>Lenguaje líder en Machine Learning y Data Science</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-gamepad"></i></div>
+                    <h3>Desarrollo de Juegos</h3>
+                    <p>Crea juegos con Pygame, Godot o Unity</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Automatización</h3>
+                    <p>Automatiza tareas repetitivas fácilmente</p>
+                </div>
+            </div>
+            <button id="continue-btn" class="btn btn-primary">
+                <i class="fas fa-arrow-right"></i> Continuar
+            </button>
+        </div>
+
+        <!-- Story Screen -->
+        <div id="story-screen" class="screen">
+            <div class="story-container">
+                <h2>La Gran Carrera</h2>
+                <div class="story-content">
+                    <div class="character">
+                        <div class="character-img">👨‍🔧</div>
+                        <div class="speech-bubble">
+                            <p>¡Hola! Soy Pedro, y necesito tu ayuda para ganar la carrera más importante del año.</p>
+                            <p>Mi auto necesita ajustes y solo tú, con tus habilidades de programación, puedes ayudarme a llegar a la meta.</p>
+                        </div>
+                    </div>
+                    <div class="story-text">
+                        <p>El auto de Pedro necesita ajustes antes de la gran carrera. Para ayudarlo, deberás resolver desafíos de programación en Python.</p>
+                        <p>¿Estás listo para convertirte en el mejor mecánico-programador del mundo de las carreras?</p>
+                    </div>
+                </div>
+                <button id="start-learning" class="btn btn-primary">
+                    <i class="fas fa-graduation-cap"></i> ¡Aprender Python!
+                </button>
+            </div>
+        </div>
+
+        <!-- Theory Screen -->
+        <div id="theory-screen" class="screen">
+            <div class="theory-screen">
+                <div class="theory-header">
+                    <h2>Fundamentos de Python</h2>
+                    <p>Aprende los conceptos básicos de Python para ayudar a Pedro a arreglar su auto y ganar la carrera.</p>
+                    <div class="traffic-light">
+                        <div class="light red active" title="Fase de Teoría"></div>
+                        <div class="light orange" title="Fase de Preguntas"></div>
+                        <div class="light green" title="Fase de Desafío"></div>
+                    </div>
+                </div>
+                
+                <div class="theory-cards-container" id="theory-cards">
+                    <!-- Cards will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h2>Pregunta <span id="question-number">1/10</span></h2>
+                    <div id="timer" class="timer">20</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="quiz-progress"></div>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <p id="question-text">¿Cuál es la salida de print("Hola")?</p>
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be inserted here by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="quiz-feedback" id="quiz-feedback">
+                    <p id="feedback-text"></p>
+                    <button id="next-question" class="btn btn-primary" style="display: none;">
+                        Siguiente Pregunta <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+
+
+        
+
+
+        <!-- Challenge Screen -->
+        <div id="challenge-screen" class="screen">
+            <div class="challenge-container">
+                <div class="challenge-header">
+                    <h2 id="challenge-title"></h2>
+                    <div class="challenge-progress">
+                        <div class="car-progress">
+                            <div class="car-icon">🚗</div>
+                            <div class="progress-track">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <div class="finish-line">🏁</div>
+                        </div>
+                        <div class="semaphore">
+                            <div class="light red"></div>
+                            <div class="light yellow"></div>
+                            <div class="light green"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="challenge-content">
+                    <div class="challenge-code">
+                        <pre><code id="challenge-code"></code></pre>
+                    </div>
+                    <div id="challenge-options" class="challenge-options"></div>
+                    <div class="challenge-feedback" id="challenge-feedback"></div>
+                    <div class="challenge-actions">
+                        <button id="next-challenge-btn" class="btn btn-primary">
+                            <i class="fas fa-arrow-right"></i> Siguiente Reto
+                        </button>
+                        <button id="next-question-btn" class="btn btn-secondary">
+                            <i class="fas fa-forward"></i> Siguiente Pregunta
+                        </button>
+                    </div>
+                    <div class="mechanic-help">
+                        <div class="mechanic-avatar">🛠️</div>
+                        <button class="help-btn" onclick="gameManager.showChallengeHelp()">¿Necesitas ayuda?</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Complete Screen -->
+        <div id="level-complete-screen" class="screen">
+            <div class="level-complete-container">
+                <div class="trophy">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2>¡Nivel Completado!</h2>
+                <p class="congrats">¡Felicidades! Has completado el nivel <span id="completed-level">1</span>.</p>
+                
+                <div class="stats-container">
+                    <div class="stat">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="stat-value" id="correct-answers">8</span>
+                        <span class="stat-label">Respuestas Correctas</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-star"></i>
+                        <span class="stat-value" id="score">850</span>
+                        <span class="stat-label">Puntos</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-medal"></i>
+                        <span class="stat-value" id="ranking">#1</span>
+                        <span class="stat-label">En el Ranking</span>
+                    </div>
+                </div>
+                
+                <div class="unlocks">
+                    <h3>¡Desbloqueaste!</h3>
+                    <div class="unlock-item">
+                        <i class="fas fa-lock-open"></i>
+                        <span>Nuevo Nivel: <strong>Bucles y Controles de Flujo</strong></span>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="next-level-btn" class="btn btn-primary">
+                        <i class="fas fa-arrow-right"></i> Siguiente Nivel
+                    </button>
+                    <button id="menu-btn" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> Menú Principal
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 2 Introduction Screen -->
+        <div id="level-2-intro-screen" class="screen">
+            <div class="level-intro-container">
+                <div class="level-intro-header">
+                    <div class="level-icon-large">
+                        <i class="fas fa-redo" id="level-intro-icon"></i>
+                    </div>
+                    <h2 id="level-intro-title">🔁 Nivel 2 – Bucles y Controles de Flujo</h2>
+                    <p class="level-intro-subtitle" id="level-intro-subtitle">Bienvenido al circuito infinito 🌀</p>
+                </div>
+                
+                <div class="level-intro-content">
+                    <p id="level-intro-description">Aquí no basta con acelerar: debes mantener el ritmo, repetir maniobras y salir del ciclo en el momento justo. Solo los pilotos que controlan el flujo llegan a la meta.</p>
+                </div>
+                
+                <div class="level-intro-actions">
+                    <button id="start-level-2-btn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> ¡Comenzar Nivel 2!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 3 Introduction Screen -->
+        <div id="level-3-intro-screen" class="screen">
+            <div class="level-intro-container">
+                <div class="level-intro-header">
+                    <div class="level-icon-large">
+                        <i class="fas fa-brain" id="level-intro-icon"></i>
+                    </div>
+                    <h2 id="level-intro-title">🧠 Nivel 3 – Condiciones y Lógica</h2>
+                    <p class="level-intro-subtitle" id="level-intro-subtitle">La pista cambia, la mente decide 🏎️💨</p>
+                </div>
+                
+                <div class="level-intro-content">
+                    <p id="level-intro-description">El semáforo, los obstáculos y los rivales pondrán a prueba tu lógica. Si piensas bien, avanzas; si dudas, pierdes. Usa tus condiciones… y domina la carrera.</p>
+                </div>
+                
+                <div class="level-intro-actions">
+                    <button id="start-level-3-btn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> ¡Comenzar Nivel 3!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 4 Introduction Screen -->
+        <div id="level-4-intro-screen" class="screen">
+            <div class="level-intro-container">
+                <div class="level-intro-header">
+                    <div class="level-icon-large">
+                        <i class="fas fa-cogs" id="level-intro-icon"></i>
+                    </div>
+                    <h2 id="level-intro-title">⚙️ Nivel 4 – Variables y Tipos</h2>
+                    <p class="level-intro-subtitle" id="level-intro-subtitle">Cada dato cuenta 🔩</p>
+                </div>
+                
+                <div class="level-intro-content">
+                    <p id="level-intro-description">Combustible, velocidad, posición… tus variables son la clave del rendimiento. Aprende a controlarlas y a usar cada tipo con precisión. El piloto que domina sus datos, domina la pista.</p>
+                </div>
+                
+                <div class="level-intro-actions">
+                    <button id="start-level-4-btn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> ¡Comenzar Nivel 4!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 5 Introduction Screen -->
+        <div id="level-5-intro-screen" class="screen">
+            <div class="level-intro-container">
+                <div class="level-intro-header">
+                    <div class="level-icon-large">
+                        <i class="fas fa-lightbulb" id="level-intro-icon"></i>
+                    </div>
+                    <h2 id="level-intro-title">💡 Nivel 5 – Funciones y Entrada de Datos</h2>
+                    <p class="level-intro-subtitle" id="level-intro-subtitle">Tu equipo está listo, jefe de boxes 🧑‍🔧</p>
+                </div>
+                
+                <div class="level-intro-content">
+                    <p id="level-intro-description">Crea funciones, da órdenes, recibe información. Eres el estratega que coordina cada parte del auto. La carrera se gana con inteligencia, no solo velocidad.</p>
+                </div>
+                
+                <div class="level-intro-actions">
+                    <button id="start-level-5-btn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> ¡Comenzar Nivel 5!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 6 Introduction Screen -->
+        <div id="level-6-intro-screen" class="screen">
+            <div class="level-intro-container">
+                <div class="level-intro-header">
+                    <div class="level-icon-large">
+                        <i class="fas fa-wrench" id="level-intro-icon"></i>
+                    </div>
+                    <h2 id="level-intro-title">🔧 Nivel 6 – Errores y Depuración</h2>
+                    <p class="level-intro-subtitle" id="level-intro-subtitle">¡Alerta en el taller! 🚨</p>
+                </div>
+                
+                <div class="level-intro-content">
+                    <p id="level-intro-description">El motor falló, algo no salió bien. Pero un verdadero piloto no se rinde: analiza, repara y vuelve a acelerar. Los errores no te detienen… te hacen más rápido 🏆</p>
+                </div>
+                
+                <div class="level-intro-actions">
+                    <button id="start-level-6-btn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> ¡Comenzar Nivel 6!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+    <!-- Audio Elements -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-668.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound" src="https://assets.mixkit.co/active_storage/sfx/2416/2416-preview.mp3"></audio>
+    <audio id="success-sound" src="https://assets.mixkit.co/active_storage/sfx/2572/2572-preview.mp3"></audio>
+    <audio id="complete-sound" src="https://assets.mixkit.co/active_storage/sfx/1430/1430-preview.mp3"></audio>
+    <audio id="error-sound" src="https://assets.mixkit.co/active_storage/sfx/1085/1085-preview.mp3"></audio>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/gameManager.js"></script>
+    <script>
+        // Initialize particles.js for background
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize game manager
+            window.gameManager = new GameManager();
+            
+            // Initialize particles
+            particlesJS('particles-js', {
+                particles: {
+                    number: { 
+                        value: 80, 
+                        density: { 
+                            enable: true, 
+                            value_area: 800 
+                        } 
+                    },
+                    color: { 
+                        value: "#4CAF50" 
+                    },
+                    shape: { 
+                        type: "circle" 
+                    },
+                    opacity: { 
+                        value: 0.5, 
+                        random: true 
+                    },
+                    size: { 
+                        value: 3, 
+                        random: true 
+                    },
+                    line_linked: { 
+                        enable: true, 
+                        distance: 150, 
+                        color: "#4CAF50", 
+                        opacity: 0.4, 
+                        width: 1 
+                    },
+                    move: { 
+                        enable: true, 
+                        speed: 2, 
+                        direction: "none", 
+                        random: true, 
+                        straight: false, 
+                        out_mode: "out" 
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { 
+                            enable: true, 
+                            mode: "grab" 
+                        },
+                        onclick: { 
+                            enable: true, 
+                            mode: "push" 
+                        },
+                        resize: true
+                    },
+                    modes: {
+                        grab: { 
+                            distance: 140, 
+                            line_linked: { 
+                                opacity: 1 
+                            } 
+                        },
+                        push: { 
+                            particles_nb: 4 
+                        }
+                    }
+                },
+                retina_detect: true
+            });
+        });
+    </script>
+</body>
+</html>
